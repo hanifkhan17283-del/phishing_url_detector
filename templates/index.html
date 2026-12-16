@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard | URL Detector</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">🛡</span><span>PhishGuard</span></div>
+      <p class="side-label">WORKSPACE</p>
+      <a class="nav-link active" href="/">⌂ &nbsp; Dashboard</a>
+      <div class="sidebar-note">
+        <span class="dot"></span>
+        <div><strong>Protection mode</strong><small>Basic URL analysis</small></div>
+      </div>
+      <p class="side-foot">Information Security Lab Project</p>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">SECURITY WORKSPACE</p><h1>URL Security Scanner</h1></div>
+        <div class="status-pill"><span class="dot"></span> Scanner ready</div>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <p class="eyebrow light">STAY ALERT. STAY SAFE.</p>
+          <h2>Check a link before<br>you click it.</h2>
+          <p>Analyze common warning signs in a website address.</p>
+        </div>
+        <div class="shield-art">🛡️</div>
+      </section>
+
+      <section class="scan-card">
+        <div class="section-heading"><div><h2>Scan a website URL</h2><p>Paste a link below to check for suspicious patterns.</p></div><span class="tag">NEW SCAN</span></div>
+        <form id="scan-form">
+          <label for="url-input">Website URL</label>
+          <div class="input-row">
+            <span class="link-symbol">↗</span>
+            <input id="url-input" type="text" placeholder="https://example.com" autocomplete="off" maxlength="2048" required>
+            <button id="scan-button" type="submit">Analyze URL <span>→</span></button>
+          </div>
+          <p class="helper">Tip: You can enter a domain such as example.com or a complete URL.</p>
+        </form>
+        <div id="message" class="message" role="status"></div>
+      </section>
+
+      <section id="result-card" class="result-card hidden">
+        <div class="section-heading"><div><h2>Scan result</h2><p id="result-url" class="result-url"></p></div><span id="risk-badge" class="risk-badge">Low Risk</span></div>
+        <div class="score-row"><div><span class="muted">Risk score</span><div class="score-number"><span id="score">0</span><small>/ 100</small></div></div><div class="score-track"><div id="score-fill"></div></div></div>
+        <h3>Analysis details</h3>
+        <ul id="reasons-list" class="reasons-list"></ul>
+        <p class="disclaimer" id="disclaimer"></p>
+      </section>
+
+      <section class="history-card">
+        <div class="section-heading"><div><h2>Recent scan history</h2><p>Your latest 10 scans saved in MySQL.</p></div><button id="refresh-button" class="refresh-button" type="button">↻ Refresh</button></div>
+        <div class="table-wrap">
+          <table><thead><tr><th>WEBSITE URL</th><th>RISK SCORE</th><th>RESULT</th><th>DATE</th></tr></thead>
+            <tbody id="history-body"><tr><td colspan="4" class="empty">Loading scan history...</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <footer>PhishGuard · Educational project · Always verify important links independently.</footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
